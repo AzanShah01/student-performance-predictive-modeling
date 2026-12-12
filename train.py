@@ -180,6 +180,7 @@ def main():
     }
 
     comparison_rows = []
+    tuned_estimators = {}
     best = {"name": None, "accuracy": -1.0, "model": None, "params": None}
 
     for name, (pipeline, param_grid) in candidates.items():
@@ -190,6 +191,7 @@ def main():
         # Hyperparameter tuning with GridSearchCV.
         search = GridSearchCV(pipeline, param_grid, cv=cv, scoring="accuracy")
         search.fit(X, y)
+        tuned_estimators[name] = search.best_estimator_
         print(f"Best parameters: {search.best_params_}")
         print(f"Best CV accuracy: {search.best_score_:.4f}")
 
@@ -230,8 +232,11 @@ def main():
         y, y_pred,
         os.path.join(args.output_dir, "confusion_matrix.png"),
         f"Confusion matrix — {best['name']}")
+    # Feature importances come from the Decision Tree (the best model,
+    # Logistic Regression, has coefficients, not importances), so plot
+    # the tuned tree's importances even when it is not the best model.
     plot_feature_importances(
-        best["model"],
+        tuned_estimators["Decision Tree"],
         os.path.join(args.output_dir, "feature_importances.png"))
 
 
