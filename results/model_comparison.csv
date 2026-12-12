@@ -1,0 +1,3 @@
+model,best_params,cv_accuracy,cv_f1,cv_roc_auc,baseline_cv_accuracy
+Logistic Regression,{'model__C': 0.1},0.8539999999999999,0.9043480695931846,0.8938831811263318,0.842
+Decision Tree,"{'model__max_depth': None, 'model__min_samples_split': 2}",0.7499999999999999,0.8237252456878064,0.7037770892222948,0.7499999999999999
